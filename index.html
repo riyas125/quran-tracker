@@ -145,6 +145,17 @@
         </button>
       </div>
 
+      <!-- Cloud Sync Status Pill -->
+      <div id="cloudSyncBar" class="bg-white px-4 py-2.5 rounded-2xl border border-sand-200 shadow-2xs flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span id="cloudStatusText" class="font-medium text-slate-600 truncate">Local device storage (Cloud sync ready)</span>
+        </div>
+        <button type="button" onclick="openCloudConfigModal()" class="text-emerald-700 hover:text-emerald-900 font-bold shrink-0 underline">
+          Cloud Setup
+        </button>
+      </div>
+
       <!-- Quick Start Action Cards (Two Main Options) -->
       <section>
         <div class="flex items-center justify-between mb-2.5 px-1">
@@ -488,9 +499,309 @@
       </div>
     </div>
 
+    <!-- ==================== MODAL: CLOUD SYNC SETUP ==================== -->
+    <div id="cloudConfigModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Automatic Cloud Sync</h2>
+            <p class="text-xs text-emerald-200">Save & sync plans automatically on every update</p>
+          </div>
+          <button onclick="closeCloudConfigModal()" class="p-2 rounded-full hover:bg-emerald-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form onsubmit="handleSaveCloudConfig(event)" class="p-5 overflow-y-auto space-y-4 text-xs text-slate-700">
+          <div class="bg-sand-50 p-3.5 rounded-2xl border border-sand-200 space-y-1.5 leading-relaxed">
+            <p class="font-bold text-emerald-900">What you need to enable cloud sync:</p>
+            <p>1. Create a free project in Firebase Console and enable <strong>Firestore Database</strong> + <strong>Anonymous Sign-in</strong>.</p>
+            <p>2. Paste your project's JSON config below (or leave blank to keep local browser storage).</p>
+          </div>
+
+          <div>
+            <label for="cloudConfigInput" class="block font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Project Config JSON
+            </label>
+            <textarea id="cloudConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 font-mono text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          </div>
+
+          <div id="cloudUserIdBox" class="hidden bg-emerald-50 p-3 rounded-xl border border-emerald-200 space-y-1">
+            <span class="font-bold text-emerald-900 block">Connected Sync ID (use on another device to share/restore):</span>
+            <p id="cloudUserIdValue" class="font-mono text-[11px] text-emerald-800 break-all select-all"></p>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <button type="button" onclick="clearCloudConfig()" class="py-3 px-4 rounded-xl border border-slate-200 font-bold text-slate-600 hover:bg-slate-50">
+              Use Local Only
+            </button>
+            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-sm transition">
+              Connect & Sync Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
   </div>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'noortrack-quran-app';
+    const CLOUD_CONFIG_STORAGE_KEY = 'noortrack_cloud_config_v1';
+    const DEFAULT_PLANS_STORAGE_KEY = 'noortrack_quran_plans_v1';
+
+    window.state = window.state || {
+      plans: [],
+      currentView: 'dashboard',
+      activePlanId: null,
+      editingPlanId: null,
+      lastDeletedPlan: null,
+      lastDeletedIndex: -1,
+      dashboardFilter: 'ALL',
+      detailFilter: 'ALL',
+      showAllFuturePending: false,
+      selectedWeekdays: [1, 3, 5]
+    };
+    window.STORAGE_KEY = window.STORAGE_KEY || DEFAULT_PLANS_STORAGE_KEY;
+
+    let cloudDb = null;
+    let cloudAuth = null;
+    let cloudUser = null;
+    let unsubscribePlansSnapshot = null;
+
+    function updateCloudSyncUI(status, detailText = '') {
+      const dot = document.getElementById('cloudStatusDot');
+      const text = document.getElementById('cloudStatusText');
+      if (!dot || !text) return;
+
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        text.textContent = detailText || 'Cloud synced automatically';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-pulse shrink-0';
+        text.textContent = detailText || 'Syncing to cloud...';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+        text.textContent = detailText || 'Cloud sync paused (saved locally)';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        text.textContent = detailText || 'Local device storage (Cloud sync ready)';
+      }
+    }
+
+    function getResolvedFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (e) {
+          console.warn('Invalid environment __firebase_config:', e);
+        }
+      }
+      try {
+        const saved = localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Could not read saved cloud config:', e);
+      }
+      return null;
+    }
+
+    function getPlansCollectionRef() {
+      if (!cloudDb || !cloudUser) return null;
+      // Strict user-scoped collection path
+      return collection(cloudDb, 'artifacts', appId, 'users', cloudUser.uid, 'quran_plans');
+    }
+
+    async function syncPlanToCloud(plan) {
+      if (!cloudDb || !cloudUser) return;
+      try {
+        updateCloudSyncUI('syncing', 'Syncing update to cloud...');
+        const planDocRef = doc(cloudDb, 'artifacts', appId, 'users', cloudUser.uid, 'quran_plans', plan.id);
+        await setDoc(planDocRef, plan);
+        updateCloudSyncUI('synced', 'Synced to cloud');
+      } catch (err) {
+        console.error('Error syncing plan to cloud:', err);
+        updateCloudSyncUI('error', 'Cloud sync error (saved locally)');
+      }
+    }
+
+    async function deletePlanFromCloud(planId) {
+      if (!cloudDb || !cloudUser) return;
+      try {
+        updateCloudSyncUI('syncing', 'Removing from cloud...');
+        const planDocRef = doc(cloudDb, 'artifacts', appId, 'users', cloudUser.uid, 'quran_plans', planId);
+        await deleteDoc(planDocRef);
+        updateCloudSyncUI('synced', 'Synced to cloud');
+      } catch (err) {
+        console.error('Error deleting plan from cloud:', err);
+        updateCloudSyncUI('error', 'Cloud delete error (removed locally)');
+      }
+    }
+
+    function subscribeToCloudPlans() {
+      if (unsubscribePlansSnapshot) {
+        unsubscribePlansSnapshot();
+        unsubscribePlansSnapshot = null;
+      }
+      const colRef = getPlansCollectionRef();
+      if (!colRef || !cloudUser) return;
+
+      unsubscribePlansSnapshot = onSnapshot(
+        colRef,
+        (snapshot) => {
+          const remotePlans = [];
+          snapshot.forEach((docSnap) => {
+            remotePlans.push(docSnap.data());
+          });
+
+          // Sort newest first in memory without compound Firestore queries
+          remotePlans.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+          const currentState = window.state || { plans: [], currentView: 'dashboard', activePlanId: null };
+          window.state = currentState;
+          const storageKey = window.STORAGE_KEY || DEFAULT_PLANS_STORAGE_KEY;
+
+          if (remotePlans.length > 0) {
+            currentState.plans = remotePlans;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(remotePlans));
+            } catch (e) {}
+          } else if (Array.isArray(currentState.plans) && currentState.plans.length > 0) {
+            // Push existing local plans up on initial cloud connection
+            currentState.plans.forEach((p) => syncPlanToCloud(p));
+          }
+
+          updateCloudSyncUI('synced', 'Cloud sync active');
+          if (currentState.currentView === 'details' && currentState.activePlanId && typeof window.renderPlanDetails === 'function') {
+            window.renderPlanDetails();
+          } else if (typeof window.renderDashboard === 'function') {
+            window.renderDashboard();
+          }
+        },
+        (err) => {
+          console.error('Cloud snapshot listener failed:', err);
+          updateCloudSyncUI('error', 'Cloud listener paused (local active)');
+        }
+      );
+    }
+
+    async function initCloudSync() {
+      const config = getResolvedFirebaseConfig();
+      if (!config || !config.apiKey || !config.projectId) {
+        updateCloudSyncUI('local', 'Local device storage (Tap Cloud Setup to sync)');
+        return;
+      }
+
+      try {
+        updateCloudSyncUI('syncing', 'Connecting to cloud...');
+        const fbApp = initializeApp(config);
+        cloudAuth = getAuth(fbApp);
+        cloudDb = getFirestore(fbApp);
+
+        onAuthStateChanged(cloudAuth, (user) => {
+          cloudUser = user;
+          const uidEl = document.getElementById('cloudUserIdValue');
+          const uidBox = document.getElementById('cloudUserIdBox');
+          if (user && uidEl && uidBox) {
+            uidEl.textContent = user.uid;
+            uidBox.classList.remove('hidden');
+          }
+        });
+
+        // Authenticate BEFORE running any Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(cloudAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(cloudAuth);
+        }
+
+        cloudUser = cloudAuth.currentUser;
+        if (!cloudUser) return;
+
+        subscribeToCloudPlans();
+      } catch (err) {
+        console.error('Cloud initialization failed:', err);
+        updateCloudSyncUI('error', 'Could not connect to cloud (local active)');
+      }
+    }
+
+    window.openCloudConfigModal = function () {
+      const input = document.getElementById('cloudConfigInput');
+      try {
+        input.value = localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '';
+      } catch (e) {
+        input.value = '';
+      }
+      const uidEl = document.getElementById('cloudUserIdValue');
+      const uidBox = document.getElementById('cloudUserIdBox');
+      if (cloudUser && uidEl && uidBox) {
+        uidEl.textContent = cloudUser.uid;
+        uidBox.classList.remove('hidden');
+      } else if (uidBox) {
+        uidBox.classList.add('hidden');
+      }
+      document.getElementById('cloudConfigModal').classList.remove('hidden');
+    };
+
+    window.closeCloudConfigModal = function () {
+      document.getElementById('cloudConfigModal').classList.add('hidden');
+    };
+
+    window.handleSaveCloudConfig = async function (e) {
+      e.preventDefault();
+      const raw = document.getElementById('cloudConfigInput').value.trim();
+      if (!raw) {
+        window.showToast('Please paste a valid config JSON.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          window.showToast('Config must include apiKey and projectId.');
+          return;
+        }
+        localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, JSON.stringify(parsed, null, 2));
+        window.closeCloudConfigModal();
+        await initCloudSync();
+        window.showToast('Cloud sync connected!');
+      } catch (err) {
+        window.showToast('Invalid JSON format. Please check and try again.');
+      }
+    };
+
+    window.clearCloudConfig = function () {
+      try {
+        localStorage.removeItem(CLOUD_CONFIG_STORAGE_KEY);
+      } catch (e) {}
+      if (unsubscribePlansSnapshot) {
+        unsubscribePlansSnapshot();
+        unsubscribePlansSnapshot = null;
+      }
+      cloudDb = null;
+      cloudUser = null;
+      document.getElementById('cloudUserIdBox').classList.add('hidden');
+      window.closeCloudConfigModal();
+      updateCloudSyncUI('local', 'Local device storage only');
+      window.showToast('Switched back to local device storage.');
+    };
+
+    window.cloudSyncHooks = {
+      onPlanSaved: syncPlanToCloud,
+      onPlanDeleted: deletePlanFromCloud
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCloudSync();
+    });
+  </script>
+
   <script>
     /**
      * Complete dataset of all 114 Surahs of the Holy Quran with exact Ayah counts.
@@ -614,6 +925,7 @@
 
     const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const STORAGE_KEY = 'noortrack_quran_plans_v1';
+    window.STORAGE_KEY = STORAGE_KEY;
     const INIT_FLAG_KEY = 'noortrack_initialized_v1';
     const INSTALL_DISMISSED_KEY = 'noortrack_install_dismissed';
 
@@ -630,36 +942,25 @@
       showAllFuturePending: false,
       selectedWeekdays: [1, 3, 5] // Default Mon, Wed, Fri for 3 days/week
     };
+    window.state = state;
 
-    // ==================== PWA MANIFEST & SERVICE WORKER SETUP ====================
-    function setupPWA() {
+    function savePlans(changedPlan = null, deletedPlanId = null) {
       try {
-        // Dynamically generate a Web App Manifest so Android Chrome recognizes "Add to Home Screen" as a standalone app
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#065f46"/><text x="256" y="315" font-family="serif" font-size="220" fill="#fde68a" text-anchor="middle">نور</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+        localStorage.setItem(INIT_FLAG_KEY, '1');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plans));
+      } catch (e) {
+        showToast('Could not save data locally.');
+      }
 
-        const manifest = {
-          name: "NoorTrack — Quran Learning Targets",
-          short_name: "Quran Targets",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#fdfbf7",
-          theme_color: "#065f46",
-          description: "Personal Quran Memorization & Meaning schedule tracker",
-          icons: [
-            { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
-            { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
-          ]
-        };
-
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const manifestURL = URL.createObjectURL(blob);
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = manifestURL;
-        document.head.appendChild(link);
-      } catch (err) {
-        console.warn('PWA manifest setup skipped:', err);
+      if (window.cloudSyncHooks) {
+        if (deletedPlanId) {
+          window.cloudSyncHooks.onPlanDeleted(deletedPlanId);
+        }
+        if (changedPlan) {
+          window.cloudSyncHooks.onPlanSaved(changedPlan);
+        } else if (!deletedPlanId) {
+          state.plans.forEach((p) => window.cloudSyncHooks.onPlanSaved(p));
+        }
       }
     }
 
@@ -1722,6 +2023,54 @@
       } catch (e) {}
     }
 
+    // ==================== PWA MANIFEST & SERVICE WORKER ====================
+    function setupPWA() {
+      try {
+        const manifest = {
+          name: 'NoorTrack — Quran Learning Targets',
+          short_name: 'NoorTrack',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#fdfbf7',
+          theme_color: '#065f46',
+          icons: [
+            {
+              src: 'https://placehold.co/192x192/065f46/fdfbf7?text=Noor',
+              sizes: '192x192',
+              type: 'image/png'
+            },
+            {
+              src: 'https://placehold.co/512x512/065f46/fdfbf7?text=NoorTrack',
+              sizes: '512x512',
+              type: 'image/png'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestURL;
+
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          const swCode = `
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swURL = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swURL).catch(() => {});
+        }
+      } catch (e) {
+        console.warn('PWA setup skipped:', e);
+      }
+    }
+
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
       setupPWA();
@@ -1746,6 +2095,8 @@
       } catch (e) {}
 
       renderDashboard();
+      window.renderDashboard = renderDashboard;
+      window.renderPlanDetails = renderPlanDetails;
       startInAppReminderLoop();
     });
   </script>
