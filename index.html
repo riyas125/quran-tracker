@@ -162,28 +162,40 @@
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Start a New Target</h2>
           <span id="todayDateLabel" class="text-xs text-slate-500 font-medium"></span>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="openCreateModal('Memorization')" class="group bg-white hover:bg-emerald-50/70 active:scale-[0.98] transition p-4 rounded-2xl border border-sand-200 shadow-sm text-left flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3 group-hover:bg-emerald-700 group-hover:text-white transition">
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="openCreateModal('Memorization')" class="group bg-white hover:bg-emerald-50/70 active:scale-[0.98] transition p-3.5 rounded-2xl border border-sand-200 shadow-sm text-left flex flex-col justify-between">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2.5 group-hover:bg-emerald-700 group-hover:text-white transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
             <div>
-              <span class="font-bold text-slate-800 text-sm block">Quran Memorization</span>
-              <span class="text-xs text-slate-500 mt-0.5 block">+ Create Hifz plan</span>
+              <span class="font-bold text-slate-800 text-xs sm:text-sm block leading-snug">Quran Memorization</span>
+              <span class="text-[11px] text-slate-500 mt-0.5 block">+ Hifz plan</span>
             </div>
           </button>
 
-          <button onclick="openCreateModal('Meaning')" class="group bg-white hover:bg-amber-50/70 active:scale-[0.98] transition p-4 rounded-2xl border border-sand-200 shadow-sm text-left flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3 group-hover:bg-sand-600 group-hover:text-white transition">
+          <button onclick="openCreateModal('Meaning')" class="group bg-white hover:bg-amber-50/70 active:scale-[0.98] transition p-3.5 rounded-2xl border border-sand-200 shadow-sm text-left flex flex-col justify-between">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-2.5 group-hover:bg-sand-600 group-hover:text-white transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
             </div>
             <div>
-              <span class="font-bold text-slate-800 text-sm block">Quran Meaning</span>
-              <span class="text-xs text-slate-500 mt-0.5 block">+ Create Tafsir plan</span>
+              <span class="font-bold text-slate-800 text-xs sm:text-sm block leading-snug">Quran Meaning</span>
+              <span class="text-[11px] text-slate-500 mt-0.5 block">+ Tafsir plan</span>
+            </div>
+          </button>
+
+          <button onclick="openCreateModal('Khatam')" class="group bg-white hover:bg-teal-50/70 active:scale-[0.98] transition p-3.5 rounded-2xl border border-sand-200 shadow-sm text-left flex flex-col justify-between">
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center mb-2.5 group-hover:bg-teal-700 group-hover:text-white transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-bold text-slate-800 text-xs sm:text-sm block leading-snug">Quran Khatam</span>
+              <span class="text-[11px] text-slate-500 mt-0.5 block">+ Full 604 pages</span>
             </div>
           </button>
         </div>
@@ -206,6 +218,9 @@
           </button>
           <button onclick="setDashboardFilter('Meaning')" id="tab-Meaning" class="dash-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-sand-200 hover:bg-sand-100 transition whitespace-nowrap">
             Meaning
+          </button>
+          <button onclick="setDashboardFilter('Khatam')" id="tab-Khatam" class="dash-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-sand-200 hover:bg-sand-100 transition whitespace-nowrap">
+            Quran Khatam
           </button>
         </div>
 
@@ -281,99 +296,166 @@
           <!-- 1. Category Toggle -->
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">1. Learning Target Option</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="cursor-pointer">
-                <input type="radio" name="planType" value="Memorization" class="peer sr-only" checked onchange="updatePlanPreview()" />
-                <div class="p-3 rounded-xl border-2 border-sand-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center transition">
-                  <span class="text-sm font-bold text-slate-800 block">Quran Memorization</span>
-                  <span class="text-[11px] text-slate-500">Hifz & Retention</span>
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="planType" value="Meaning" class="peer sr-only" onchange="updatePlanPreview()" />
-                <div class="p-3 rounded-xl border-2 border-sand-200 peer-checked:border-sand-600 peer-checked:bg-amber-50 text-center transition">
-                  <span class="text-sm font-bold text-slate-800 block">Quran Meaning</span>
-                  <span class="text-[11px] text-slate-500">Translation & Tafsir</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- 2. Surah Selection (All 114 Surahs) -->
-          <div>
-            <label for="surahSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Select Surah (All 114)</label>
-            <select id="surahSelect" onchange="updatePlanPreview()" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <!-- Populated with all 114 Surahs -->
-            </select>
-          </div>
-
-          <!-- 3. Start Date & Pace -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="startDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. Start Date</label>
-              <input type="date" id="startDateInput" required onchange="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            </div>
-
-            <div>
-              <label for="paceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">4. Ayahs Per Session</label>
-              <select id="paceSelect" onchange="toggleCustomPace(); updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                <option value="1">1 Ayah / session</option>
-                <option value="2">2 Ayahs / session</option>
-                <option value="3" selected>3 Ayahs / session</option>
-                <option value="5">5 Ayahs / session</option>
-                <option value="7">7 Ayahs / session</option>
-                <option value="10">10 Ayahs / session</option>
-                <option value="15">15 Ayahs / session</option>
-                <option value="20">20 Ayahs / session</option>
-                <option value="custom">Custom Ayahs...</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Custom Ayah Input (Hidden unless Custom selected) -->
-          <div id="customPaceContainer" class="hidden">
-            <label for="customPaceInput" class="block text-xs font-bold text-slate-600 mb-1">Enter Number of Ayahs per Session</label>
-            <input type="number" id="customPaceInput" min="1" max="286" value="4" oninput="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-white text-sm font-semibold" />
-          </div>
-
-          <!-- 5. Frequency Options -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">5. Weekly Schedule Frequency</label>
             <div class="grid grid-cols-3 gap-2">
               <label class="cursor-pointer">
-                <input type="radio" name="frequency" value="daily" class="peer sr-only" checked onchange="handleFrequencyChange()" />
-                <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
-                  Daily
+                <input type="radio" name="planType" value="Memorization" class="peer sr-only" checked onchange="handlePlanTypeChange()" />
+                <div class="p-2.5 rounded-xl border-2 border-sand-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center transition h-full flex flex-col justify-center">
+                  <span class="text-xs font-bold text-slate-800 block">Memorization</span>
+                  <span class="text-[10px] text-slate-500">Hifz & Retention</span>
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="frequency" value="3days" class="peer sr-only" onchange="handleFrequencyChange()" />
-                <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
-                  3 Days / Week
+                <input type="radio" name="planType" value="Meaning" class="peer sr-only" onchange="handlePlanTypeChange()" />
+                <div class="p-2.5 rounded-xl border-2 border-sand-200 peer-checked:border-sand-600 peer-checked:bg-amber-50 text-center transition h-full flex flex-col justify-center">
+                  <span class="text-xs font-bold text-slate-800 block">Meaning</span>
+                  <span class="text-[10px] text-slate-500">Tafsir & Study</span>
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="frequency" value="1day" class="peer sr-only" onchange="handleFrequencyChange()" />
-                <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
-                  1 Day / Week
+                <input type="radio" name="planType" value="Khatam" class="peer sr-only" onchange="handlePlanTypeChange()" />
+                <div class="p-2.5 rounded-xl border-2 border-sand-200 peer-checked:border-teal-600 peer-checked:bg-teal-50 text-center transition h-full flex flex-col justify-center">
+                  <span class="text-xs font-bold text-slate-800 block">Quran Khatam</span>
+                  <span class="text-[10px] text-slate-500">Full 604 Pages</span>
                 </div>
               </label>
             </div>
+          </div>
 
-            <!-- Day-of-Week Selector (Shown for 1 day/week or 3 days/week) -->
-            <div id="weekdaysSelector" class="hidden mt-3 p-3 bg-sand-50 rounded-xl border border-sand-200">
-              <div class="flex items-center justify-between mb-2">
-                <span id="weekdayPrompt" class="text-xs font-semibold text-slate-700">Pick 3 days of the week:</span>
-                <span id="weekdayCountBadge" class="text-[11px] font-bold text-emerald-700">3 selected</span>
+          <!-- SURAH-BASED FIELDS (Memorization & Meaning) -->
+          <div id="surahFieldsGroup" class="space-y-4">
+            <!-- 2. Surah Selection (All 114 Surahs) -->
+            <div>
+              <label for="surahSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Select Surah (All 114)</label>
+              <select id="surahSelect" onchange="updatePlanPreview()" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <!-- Populated with all 114 Surahs -->
+              </select>
+            </div>
+
+            <!-- 3. Start Date & Pace -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="startDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. Start Date</label>
+                <input type="date" id="startDateInput" onchange="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
               </div>
-              <div class="grid grid-cols-7 gap-1.5">
-                <button type="button" data-day="0" onclick="toggleWeekday(0)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Sun</button>
-                <button type="button" data-day="1" onclick="toggleWeekday(1)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Mon</button>
-                <button type="button" data-day="2" onclick="toggleWeekday(2)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Tue</button>
-                <button type="button" data-day="3" onclick="toggleWeekday(3)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Wed</button>
-                <button type="button" data-day="4" onclick="toggleWeekday(4)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Thu</button>
-                <button type="button" data-day="5" onclick="toggleWeekday(5)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Fri</button>
-                <button type="button" data-day="6" onclick="toggleWeekday(6)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Sat</button>
+
+              <div>
+                <label for="paceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">4. Ayahs Per Session</label>
+                <select id="paceSelect" onchange="toggleCustomPace(); updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="1">1 Ayah / session</option>
+                  <option value="2">2 Ayahs / session</option>
+                  <option value="3" selected>3 Ayahs / session</option>
+                  <option value="5">5 Ayahs / session</option>
+                  <option value="7">7 Ayahs / session</option>
+                  <option value="10">10 Ayahs / session</option>
+                  <option value="15">15 Ayahs / session</option>
+                  <option value="20">20 Ayahs / session</option>
+                  <option value="custom">Custom Ayahs...</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Custom Ayah Input (Hidden unless Custom selected) -->
+            <div id="customPaceContainer" class="hidden">
+              <label for="customPaceInput" class="block text-xs font-bold text-slate-600 mb-1">Enter Number of Ayahs per Session</label>
+              <input type="number" id="customPaceInput" min="1" max="286" value="4" oninput="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-white text-sm font-semibold" />
+            </div>
+
+            <!-- 5. Frequency Options -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">5. Weekly Schedule Frequency</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="frequency" value="daily" class="peer sr-only" checked onchange="handleFrequencyChange()" />
+                  <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
+                    Daily
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="frequency" value="3days" class="peer sr-only" onchange="handleFrequencyChange()" />
+                  <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
+                    3 Days / Week
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="frequency" value="1day" class="peer sr-only" onchange="handleFrequencyChange()" />
+                  <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:text-white text-center text-xs font-bold transition">
+                    1 Day / Week
+                  </div>
+                </label>
+              </div>
+
+              <!-- Day-of-Week Selector (Shown for 1 day/week or 3 days/week) -->
+              <div id="weekdaysSelector" class="hidden mt-3 p-3 bg-sand-50 rounded-xl border border-sand-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="weekdayPrompt" class="text-xs font-semibold text-slate-700">Pick 3 days of the week:</span>
+                  <span id="weekdayCountBadge" class="text-[11px] font-bold text-emerald-700">3 selected</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5">
+                  <button type="button" data-day="0" onclick="toggleWeekday(0)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Sun</button>
+                  <button type="button" data-day="1" onclick="toggleWeekday(1)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Mon</button>
+                  <button type="button" data-day="2" onclick="toggleWeekday(2)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Tue</button>
+                  <button type="button" data-day="3" onclick="toggleWeekday(3)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Wed</button>
+                  <button type="button" data-day="4" onclick="toggleWeekday(4)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Thu</button>
+                  <button type="button" data-day="5" onclick="toggleWeekday(5)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white">Fri</button>
+                  <button type="button" data-day="6" onclick="toggleWeekday(6)" class="weekday-btn py-2 rounded-lg text-xs font-bold border border-sand-300 bg-white text-slate-600">Sat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QURAN KHATAM FIELDS (604-Page Full Mushaf Plan) -->
+          <div id="khatamFieldsGroup" class="hidden space-y-4">
+            <div class="bg-teal-50/80 border border-teal-200 rounded-2xl p-3 flex items-center justify-between text-xs text-teal-900">
+              <span class="font-bold">Standard Madani Mushaf</span>
+              <span class="font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">604 Total Pages • 30 Juz</span>
+            </div>
+
+            <!-- 2. Start Date -->
+            <div>
+              <label for="khatamStartDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Start Date</label>
+              <input type="date" id="khatamStartDateInput" onchange="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+
+            <!-- 3. Choose Target Mode: Pages per Day OR Days to Finish -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. Choose Khatam Target Method</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="khatamMode" value="days" class="peer sr-only" checked onchange="handleKhatamModeChange()" />
+                  <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-teal-700 peer-checked:bg-teal-700 peer-checked:text-white text-center text-xs font-bold transition">
+                    Number of Days to Finish
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="khatamMode" value="pages" class="peer sr-only" onchange="handleKhatamModeChange()" />
+                  <div class="p-2.5 rounded-xl border border-sand-300 peer-checked:border-teal-700 peer-checked:bg-teal-700 peer-checked:text-white text-center text-xs font-bold transition">
+                    Pages Per Day
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Target Days Input -->
+            <div id="khatamDaysContainer" class="space-y-2">
+              <label for="khatamDaysInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">4. Total Days to Finish Khatam</label>
+              <input type="number" id="khatamDaysInput" min="1" max="604" value="30" oninput="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" onclick="setKhatamPresetDays(15)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">15 Days</button>
+                <button type="button" onclick="setKhatamPresetDays(30)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">30 Days (1 Juz/day)</button>
+                <button type="button" onclick="setKhatamPresetDays(60)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">60 Days</button>
+                <button type="button" onclick="setKhatamPresetDays(150)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">150 Days (4 pgs/day)</button>
+              </div>
+            </div>
+
+            <!-- Target Pages Per Day Input -->
+            <div id="khatamPagesContainer" class="hidden space-y-2">
+              <label for="khatamPagesInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">4. Pages Per Day</label>
+              <input type="number" id="khatamPagesInput" min="1" max="604" value="20" oninput="updatePlanPreview()" class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 text-slate-800 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" onclick="setKhatamPresetPages(4)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">4 Pages/day</button>
+                <button type="button" onclick="setKhatamPresetPages(10)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">10 Pages (½ Juz)</button>
+                <button type="button" onclick="setKhatamPresetPages(20)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">20 Pages (1 Juz)</button>
+                <button type="button" onclick="setKhatamPresetPages(30)" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-teal-100 text-[11px] font-bold text-slate-700 transition">30 Pages (1½ Juz)</button>
               </div>
             </div>
           </div>
@@ -924,6 +1006,7 @@
     ];
 
     const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const TOTAL_QURAN_PAGES = 604;
     const STORAGE_KEY = 'noortrack_quran_plans_v1';
     window.STORAGE_KEY = STORAGE_KEY;
     const INIT_FLAG_KEY = 'noortrack_initialized_v1';
@@ -937,7 +1020,7 @@
       editingPlanId: null,
       lastDeletedPlan: null,
       lastDeletedIndex: -1,
-      dashboardFilter: 'ALL', // 'ALL' | 'Memorization' | 'Meaning'
+      dashboardFilter: 'ALL', // 'ALL' | 'Memorization' | 'Meaning' | 'Khatam'
       detailFilter: 'ALL',    // 'ALL' | 'PENDING' | 'COMPLETED'
       showAllFuturePending: false,
       selectedWeekdays: [1, 3, 5] // Default Mon, Wed, Fri for 3 days/week
@@ -987,8 +1070,29 @@
       return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function formatHijriDate(isoStr) {
+      const date = parseLocalDate(isoStr);
+      try {
+        return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(date);
+      } catch (e) {
+        try {
+          return new Intl.DateTimeFormat('en-u-ca-islamic', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(date);
+        } catch (err) {
+          return '';
+        }
+      }
+    }
+
     function formatTime12h(time24) {
-      if (!time24) return '07:00 AM';
+      if (!time24) return '7:00 AM';
       const [hStr, mStr] = time24.split(':');
       let h = parseInt(hStr, 10);
       const ampm = h >= 12 ? 'PM' : 'AM';
@@ -996,118 +1100,151 @@
       return `${h}:${mStr} ${ampm}`;
     }
 
-    function showToast(msg, enableUndo = false) {
+    let toastTimer = null;
+    function showToast(msg, showUndo = false) {
       const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
       const undoBtn = document.getElementById('toastUndoBtn');
-      document.getElementById('toastMessage').textContent = msg;
+      if (!banner || !msgEl) return;
 
-      if (enableUndo) {
-        undoBtn.classList.remove('hidden');
-      } else {
-        undoBtn.classList.add('hidden');
+      msgEl.textContent = msg;
+      if (undoBtn) {
+        if (showUndo) undoBtn.classList.remove('hidden');
+        else undoBtn.classList.add('hidden');
       }
-
       banner.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(hideToast, enableUndo ? 5500 : 4000);
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, showUndo ? 5000 : 3200);
     }
+    window.showToast = showToast;
 
     function hideToast() {
-      document.getElementById('toastBanner').classList.add('hidden');
-      document.getElementById('toastUndoBtn').classList.add('hidden');
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
     }
 
-    // ==================== STORAGE & SEED DATA ====================
     function loadPlans() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const alreadyInitialized = localStorage.getItem(INIT_FLAG_KEY);
-
-        if (raw !== null) {
-          state.plans = JSON.parse(raw);
-        } else if (!alreadyInitialized) {
-          // Seed two realistic sample plans on very first visit only
-          const today = getTodayISO();
-          const twoDaysAgoDate = parseLocalDate(today);
-          twoDaysAgoDate.setDate(twoDaysAgoDate.getDate() - 2);
-          const twoDaysAgoISO = new Date(twoDaysAgoDate.getTime() - twoDaysAgoDate.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-
-          const sample1 = buildPlanObject({
-            type: 'Memorization',
-            surahNumber: 67, // Al-Mulk (30 ayahs)
-            startDate: twoDaysAgoISO,
-            frequency: 'daily',
-            weekdays: [0, 1, 2, 3, 4, 5, 6],
-            ayahsPerSession: 3,
-            reminderTime: '07:00'
-          });
-          if (sample1.sessions.length > 0) {
-            sample1.sessions[0].completed = true;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.plans = parsed;
+            return;
           }
-
-          const sample2 = buildPlanObject({
-            type: 'Meaning',
-            surahNumber: 18, // Al-Kahf (110 ayahs)
-            startDate: today,
-            frequency: '1day',
-            weekdays: [5], // Fridays
-            ayahsPerSession: 10,
-            reminderTime: '09:30'
-          });
-
-          state.plans = [sample1, sample2];
-          localStorage.setItem(INIT_FLAG_KEY, '1');
-          savePlans();
-        } else {
-          state.plans = [];
         }
       } catch (e) {
-        console.error('Failed to load plans:', e);
-        state.plans = [];
+        console.warn('Could not load saved plans:', e);
       }
-    }
 
-    function savePlans() {
-      try {
-        localStorage.setItem(INIT_FLAG_KEY, '1');
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plans));
-      } catch (e) {
-        showToast('Could not save data locally.');
+      if (!localStorage.getItem(INIT_FLAG_KEY)) {
+        const samplePlan = buildPlanObject({
+          type: 'Memorization',
+          surahNumber: 67,
+          startDate: getTodayISO(),
+          frequency: 'daily',
+          weekdays: [0, 1, 2, 3, 4, 5, 6],
+          ayahsPerSession: 3,
+          reminderTime: '07:00'
+        });
+        state.plans = [samplePlan];
+        savePlans(samplePlan);
       }
     }
 
     // ==================== SCHEDULE GENERATION ENGINE ====================
     function generateScheduleDates(startDateISO, totalSessions, frequency, weekdays) {
       const dates = [];
-      let cursor = parseLocalDate(startDateISO);
+      const cursor = parseLocalDate(startDateISO);
+      const validDays = frequency === 'daily'
+        ? [0, 1, 2, 3, 4, 5, 6]
+        : (Array.isArray(weekdays) && weekdays.length > 0 ? weekdays : [1, 3, 5]);
 
-      // Safety fallback if weekdays array is empty
-      const validDays = (weekdays && weekdays.length > 0) ? weekdays : [cursor.getDay()];
-
-      while (dates.length < totalSessions) {
-        const dayOfWeek = cursor.getDay();
-        if (frequency === 'daily' || validDays.includes(dayOfWeek)) {
+      let safety = 0;
+      while (dates.length < totalSessions && safety < 20000) {
+        if (validDays.includes(cursor.getDay())) {
           const offset = cursor.getTimezoneOffset();
-          const localISO = new Date(cursor.getTime() - offset * 60000).toISOString().split('T')[0];
-          dates.push(localISO);
+          const local = new Date(cursor.getTime() - offset * 60000);
+          dates.push(local.toISOString().split('T')[0]);
         }
         cursor.setDate(cursor.getDate() + 1);
+        safety++;
       }
       return dates;
     }
 
+    function buildKhatamPlanObject({ startDate, khatamMode, targetDays, pagesPerDay, reminderTime }) {
+      const totalPages = TOTAL_QURAN_PAGES;
+      let daysCount = 30;
+      if (khatamMode === 'pages') {
+        const ppd = Math.max(1, Math.min(totalPages, Number(pagesPerDay) || 20));
+        daysCount = Math.ceil(totalPages / ppd);
+      } else {
+        daysCount = Math.max(1, Math.min(totalPages, Number(targetDays) || 30));
+      }
+
+      const dates = generateScheduleDates(startDate, daysCount, 'daily', [0, 1, 2, 3, 4, 5, 6]);
+      const sessions = [];
+      let prevEndPage = 0;
+
+      for (let i = 0; i < daysCount; i++) {
+        const startPage = prevEndPage + 1;
+        const endPage = i === daysCount - 1
+          ? totalPages
+          : Math.min(totalPages, Math.round(((i + 1) * totalPages) / daysCount));
+        prevEndPage = endPage;
+
+        sessions.push({
+          dayNumber: i + 1,
+          date: dates[i],
+          startPage,
+          endPage,
+          completed: false
+        });
+      }
+
+      const endDate = dates[dates.length - 1] || startDate;
+      const avgPages = Math.max(1, Math.round((totalPages / daysCount) * 10) / 10);
+
+      return {
+        id: 'plan_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        planName: `Quran Khatam (${daysCount} Days)`,
+        surahNumber: 0,
+        surahName: 'Full Quran',
+        totalAyahs: 0,
+        totalPages,
+        khatamMode,
+        targetDays: daysCount,
+        pagesPerDay: avgPages,
+        endDate,
+        endDateHijri: formatHijriDate(endDate),
+        type: 'Khatam',
+        startDate,
+        frequency: 'daily',
+        weekdays: [0, 1, 2, 3, 4, 5, 6],
+        ayahsPerSession: avgPages,
+        reminderTime: reminderTime || '07:00',
+        createdAt: new Date().toISOString(),
+        sessions
+      };
+    }
+
     function buildPlanObject({ type, surahNumber, startDate, frequency, weekdays, ayahsPerSession, reminderTime }) {
       const surah = SURAHS.find(s => s.number === Number(surahNumber)) || SURAHS[0];
-      const pace = Math.max(1, Math.min(surah.ayahs, Number(ayahsPerSession)));
+      const pace = Math.max(1, Math.min(surah.ayahs, Number(ayahsPerSession) || 1));
       const totalSessions = Math.ceil(surah.ayahs / pace);
       const dates = generateScheduleDates(startDate, totalSessions, frequency, weekdays);
 
       const sessions = [];
       let currentAyah = 1;
-
       for (let i = 0; i < totalSessions; i++) {
         const startAyah = currentAyah;
         const endAyah = Math.min(surah.ayahs, currentAyah + pace - 1);
+        currentAyah = endAyah + 1;
+
         sessions.push({
           dayNumber: i + 1,
           date: dates[i],
@@ -1115,7 +1252,6 @@
           endAyah,
           completed: false
         });
-        currentAyah = endAyah + 1;
       }
 
       return {
@@ -1124,10 +1260,10 @@
         surahNumber: surah.number,
         surahName: surah.name,
         totalAyahs: surah.ayahs,
-        type, // 'Memorization' or 'Meaning'
+        type,
         startDate,
         frequency,
-        weekdays,
+        weekdays: frequency === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : weekdays,
         ayahsPerSession: pace,
         reminderTime: reminderTime || '07:00',
         createdAt: new Date().toISOString(),
@@ -1135,62 +1271,51 @@
       };
     }
 
-    // ==================== PENDING & STATS CALCULATIONS ====================
     function getPlanStats(plan) {
+      const total = Array.isArray(plan.sessions) ? plan.sessions.length : 0;
+      const completedCount = total > 0 ? plan.sessions.filter(s => s.completed).length : 0;
       const today = getTodayISO();
-      const total = plan.sessions.length;
-      const completedCount = plan.sessions.filter(s => s.completed).length;
-      // Pending = uncompleted sessions whose scheduled date is today or earlier
-      const pendingDueCount = plan.sessions.filter(s => !s.completed && s.date <= today).length;
-      const allUncompletedCount = total - completedCount;
+      const pendingDueCount = total > 0 ? plan.sessions.filter(s => !s.completed && s.date <= today).length : 0;
       const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
-      const nextSession = plan.sessions.find(s => !s.completed) || null;
-
-      return {
-        total,
-        completedCount,
-        pendingDueCount,
-        allUncompletedCount,
-        percent,
-        nextSession
-      };
+      const nextSession = total > 0 ? plan.sessions.find(s => !s.completed) : null;
+      return { total, completedCount, pendingDueCount, percent, nextSession };
     }
 
-    // ==================== NAVIGATION & VIEW RENDERING ====================
     function navigateTo(view, planId = null) {
       state.currentView = view;
       state.activePlanId = planId;
 
-      const dashboardView = document.getElementById('dashboardView');
-      const detailsView = document.getElementById('detailsView');
+      const dashView = document.getElementById('dashboardView');
+      const detView = document.getElementById('detailsView');
       const backBtn = document.getElementById('backBtn');
-      const fabContainer = document.getElementById('fabContainer');
+      const fab = document.getElementById('fabContainer');
       const headerTitle = document.getElementById('headerTitle');
       const headerSubtitle = document.getElementById('headerSubtitle');
 
       if (view === 'dashboard') {
-        dashboardView.classList.remove('hidden');
-        detailsView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        detView.classList.add('hidden');
         backBtn.classList.add('hidden');
-        fabContainer.classList.remove('hidden');
+        fab.classList.remove('hidden');
         headerTitle.textContent = 'Quran Learning Targets';
         headerSubtitle.textContent = 'Personal Memorization & Meaning Plans';
         renderDashboard();
       } else if (view === 'details') {
         const plan = state.plans.find(p => p.id === planId);
-        if (!plan) {
-          navigateTo('dashboard');
-          return;
-        }
-        dashboardView.classList.add('hidden');
-        detailsView.classList.remove('hidden');
+        if (!plan) return navigateTo('dashboard');
+
+        dashView.classList.add('hidden');
+        detView.classList.remove('hidden');
         backBtn.classList.remove('hidden');
-        fabContainer.classList.add('hidden');
+        fab.classList.add('hidden');
         headerTitle.textContent = plan.planName;
-        headerSubtitle.textContent = `Surah ${plan.surahName} (${plan.totalAyahs} Ayahs)`;
+        headerSubtitle.textContent = plan.type === 'Khatam'
+          ? `Full Quran (${plan.totalPages || 604} Pages)`
+          : `Surah ${plan.surahName} (${plan.totalAyahs} Ayahs)`;
+
         state.detailFilter = 'ALL';
         state.showAllFuturePending = false;
-        renderPlanDetails();
+        setDetailFilter('ALL');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1201,36 +1326,37 @@
         btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-sm');
         btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-sand-200');
       });
-      const activeBtn = document.getElementById(`tab-${filter}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-sand-200');
-        activeBtn.classList.add('bg-emerald-800', 'text-white', 'shadow-sm');
+      const activeTab = document.getElementById(`tab-${filter}`);
+      if (activeTab) {
+        activeTab.classList.add('bg-emerald-800', 'text-white', 'shadow-sm');
+        activeTab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-sand-200');
       }
       renderDashboard();
     }
 
     function renderDashboard() {
       const container = document.getElementById('plansListContainer');
-      const filteredPlans = state.plans.filter(plan => {
-        if (state.dashboardFilter === 'ALL') return true;
-        return plan.type === state.dashboardFilter;
-      });
+      const countBadge = document.getElementById('totalPlansCount');
+      if (!container) return;
 
-      document.getElementById('totalPlansCount').textContent =
-        `${filteredPlans.length} ${filteredPlans.length === 1 ? 'Plan' : 'Plans'}`;
+      const filteredPlans = state.dashboardFilter === 'ALL'
+        ? state.plans
+        : state.plans.filter(p => p.type === state.dashboardFilter);
+
+      if (countBadge) {
+        countBadge.textContent = `${filteredPlans.length} ${filteredPlans.length === 1 ? 'Plan' : 'Plans'}`;
+      }
 
       if (filteredPlans.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center border border-sand-200 shadow-xs space-y-3">
-            <div class="w-14 h-14 rounded-2xl bg-sand-100 text-emerald-800 mx-auto flex items-center justify-center">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          <div class="bg-white rounded-2xl p-8 text-center border border-sand-200 shadow-xs space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <h3 class="font-bold text-slate-800 text-base">No Learning Plans Yet</h3>
-            <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-              Tap <strong>Quran Memorization</strong> or <strong>Quran Meaning</strong> above to pick a Surah and generate your daily or weekly schedule.
-            </p>
+            <h3 class="text-sm font-bold text-slate-800">No learning plans found</h3>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">Tap any target card above or "+ New Plan" below to create a Quran Memorization, Meaning, or Khatam schedule.</p>
           </div>
         `;
         return;
@@ -1238,100 +1364,78 @@
 
       container.innerHTML = filteredPlans.map(plan => {
         const stats = getPlanStats(plan);
-        const isMem = plan.type === 'Memorization';
-        const badgeStyle = isMem
-          ? 'bg-emerald-100 text-emerald-800'
-          : 'bg-amber-100 text-amber-900';
+        const isKhatam = plan.type === 'Khatam';
+        const isMeaning = plan.type === 'Meaning';
 
-        const freqLabel = plan.frequency === 'daily'
-          ? 'Daily'
-          : plan.frequency === '3days'
-            ? `3x/wk (${plan.weekdays.map(d => DAY_NAMES[d]).join(', ')})`
-            : `1x/wk (${plan.weekdays.map(d => DAY_NAMES[d]).join(', ')})`;
+        const badgeClass = isKhatam
+          ? 'bg-teal-100 text-teal-800'
+          : (isMeaning ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+        const barClass = isKhatam
+          ? 'bg-teal-600'
+          : (isMeaning ? 'bg-sand-600' : 'bg-emerald-600');
 
-        const nextText = stats.nextSession
-          ? `Next: Day ${stats.nextSession.dayNumber} • Ayah ${stats.nextSession.startAyah}${stats.nextSession.endAyah > stats.nextSession.startAyah ? '–' + stats.nextSession.endAyah : ''} (${formatDisplayDate(stats.nextSession.date)})`
-          : 'All sessions completed! Alhamdulillah';
+        const freqLabel = isKhatam
+          ? `${plan.targetDays} Days • ~${plan.pagesPerDay} pgs/day`
+          : (plan.frequency === 'daily'
+            ? 'Daily'
+            : (plan.frequency === '3days' ? '3 days/wk' : '1 day/wk'));
+
+        const nextLabel = stats.nextSession
+          ? (isKhatam
+            ? `Next: Day ${stats.nextSession.dayNumber} (Pages ${stats.nextSession.startPage}–${stats.nextSession.endPage})`
+            : `Next: Day ${stats.nextSession.dayNumber} (Ayah ${stats.nextSession.startAyah}–${stats.nextSession.endAyah})`)
+          : 'All sessions completed!';
 
         return `
-          <div onclick="navigateTo('details', '${plan.id}')" class="cursor-pointer bg-white hover:border-emerald-400 active:scale-[0.99] transition rounded-2xl p-4 border border-sand-200 shadow-sm space-y-3">
+          <div onclick="navigateTo('details', '${plan.id}')" class="bg-white hover:bg-sand-50/70 active:scale-[0.99] transition rounded-2xl p-4 border border-sand-200 shadow-sm cursor-pointer space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeStyle}">
-                    ${plan.type}
-                  </span>
-                  <span class="text-[11px] text-slate-500 font-medium">${freqLabel}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${badgeClass}">${plan.type}</span>
+                  <span class="text-[11px] font-medium text-slate-500">${freqLabel}</span>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mt-1.5 truncate">${plan.planName}</h3>
+                <h3 class="text-base font-bold text-slate-900 mt-1 truncate">${plan.planName}</h3>
+                ${isKhatam && plan.endDate ? `<p class="text-[11px] text-teal-800 font-medium mt-0.5">Ends ${formatFullDate(plan.endDate)}${plan.endDateHijri ? ' • ' + plan.endDateHijri : ''}</p>` : ''}
               </div>
 
-              <!-- Card Action Controls: Pending Status + Edit + Delete -->
-              <div class="flex items-center gap-1 shrink-0">
-                ${stats.pendingDueCount > 0 ? `
-                  <span class="px-2 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-bold flex items-center gap-1 mr-0.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
-                    ${stats.pendingDueCount} Pending
-                  </span>
-                ` : `
-                  <span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold mr-0.5">
-                    On Track
-                  </span>
-                `}
-
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); openEditModal('${plan.id}')"
-                  class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 active:bg-emerald-100 transition"
-                  title="Edit Plan"
-                  aria-label="Edit ${plan.planName}"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                <button type="button" onclick="openEditModal('${plan.id}')" class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 transition" title="Edit plan" aria-label="Edit plan">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
                 </button>
-
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); openDeleteModal('${plan.id}')"
-                  class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 active:bg-red-100 transition"
-                  title="Delete Plan"
-                  aria-label="Delete ${plan.planName}"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <button type="button" onclick="promptDeletePlan('${plan.id}')" class="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 transition" title="Delete plan" aria-label="Delete plan">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
                 </button>
               </div>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-600">${stats.completedCount} of ${stats.total} days completed</span>
-                <span class="text-emerald-800">${stats.percent}%</span>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-700">${stats.completedCount} / ${stats.total} Days</span>
+                <span class="font-bold text-emerald-800">${stats.percent}%</span>
               </div>
-              <div class="w-full h-2.5 bg-sand-100 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${stats.percent}%"></div>
+              <div class="w-full h-2 bg-sand-100 rounded-full overflow-hidden">
+                <div class="h-full ${barClass} rounded-full transition-all duration-300" style="width: ${stats.percent}%"></div>
               </div>
             </div>
 
-            <!-- Footer Info -->
-            <div class="pt-1 border-t border-sand-100 flex items-center justify-between text-xs text-slate-500">
-              <span class="truncate font-medium text-slate-600">${nextText}</span>
-              <span class="text-emerald-700 font-bold shrink-0 ml-2 flex items-center gap-0.5">
-                Open
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
+            <div class="flex items-center justify-between pt-0.5 text-xs">
+              <span class="text-slate-600 font-medium truncate">${nextLabel}</span>
+              ${stats.pendingDueCount > 0
+                ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px] shrink-0">${stats.pendingDueCount} Pending</span>`
+                : `<span class="text-emerald-700 font-semibold text-[11px] shrink-0">On Track</span>`
+              }
             </div>
           </div>
         `;
       }).join('');
     }
+    window.renderDashboard = renderDashboard;
 
-    // ==================== PLAN DETAILS VIEW ====================
+    // ==================== PLAN DETAILS VIEW RENDERING ====================
     function setDetailFilter(filter) {
       state.detailFilter = filter;
       document.querySelectorAll('.detail-tab').forEach(btn => {
@@ -1353,161 +1457,117 @@
 
     function renderPlanDetails() {
       const plan = state.plans.find(p => p.id === state.activePlanId);
-      if (!plan) return;
+      if (!plan) {
+        navigateTo('dashboard');
+        return;
+      }
 
       const stats = getPlanStats(plan);
       const today = getTodayISO();
-
-      // Update Pending Badge in Filter Tab
-      document.getElementById('detailPendingBadge').textContent = stats.pendingDueCount;
-
-      // Render Top Plan Summary Card
+      const isKhatam = plan.type === 'Khatam';
       const summaryCard = document.getElementById('planSummaryCard');
+      const scheduleContainer = document.getElementById('scheduleListContainer');
+      const pendingBadge = document.getElementById('detailPendingBadge');
+      const pendingNote = document.getElementById('pendingInfoNote');
+      const toggleFutureBtn = document.getElementById('toggleFuturePendingBtn');
+
+      if (pendingBadge) pendingBadge.textContent = stats.pendingDueCount;
+
+      const lastSessionDate = plan.sessions.length > 0 ? plan.sessions[plan.sessions.length - 1].date : plan.startDate;
+      const hijriEnd = plan.endDateHijri || formatHijriDate(lastSessionDate);
+
       summaryCard.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${plan.type === 'Memorization' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
-              ${plan.type} Plan
-            </span>
-            <h2 class="text-lg font-bold text-slate-900 mt-1.5">${plan.planName}</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${isKhatam ? 'bg-teal-100 text-teal-800' : (plan.type === 'Meaning' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800')}">${plan.type}</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-1">${plan.planName}</h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              Starts ${formatFullDate(plan.startDate)} • Reminder at ${formatTime12h(plan.reminderTime)}
+              Starts ${formatFullDate(plan.startDate)} • Ends ${formatFullDate(lastSessionDate)}
             </p>
+            ${hijriEnd ? `<p class="text-xs text-teal-800 font-semibold mt-0.5">Hijri End: ${hijriEnd}</p>` : ''}
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="openEditModal('${plan.id}')" class="p-2.5 rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-emerald-50 active:bg-emerald-100 transition flex items-center gap-1 text-xs font-semibold" title="Edit Plan">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              <span>Edit</span>
-            </button>
-            <button onclick="openDeleteModal('${plan.id}')" class="p-2.5 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 active:bg-red-100 transition" title="Delete Plan" aria-label="Delete Plan">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-            </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openEditModal('${plan.id}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-slate-800 text-xs font-bold transition">Edit</button>
+            <button type="button" onclick="promptDeletePlan('${plan.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">Delete</button>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs font-bold">
-            <span class="text-slate-700">${stats.completedCount} / ${stats.total} Days Done</span>
-            <span class="text-emerald-700">${stats.percent}%</span>
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-700">${stats.completedCount} of ${stats.total} sessions completed</span>
+            <span class="font-bold text-emerald-800">${stats.percent}%</span>
           </div>
-          <div class="w-full h-3 bg-sand-100 rounded-full overflow-hidden">
-            <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${stats.percent}%"></div>
+          <div class="w-full h-2.5 bg-sand-100 rounded-full overflow-hidden">
+            <div class="h-full ${isKhatam ? 'bg-teal-600' : 'bg-emerald-600'} rounded-full transition-all duration-300" style="width: ${stats.percent}%"></div>
           </div>
         </div>
 
-        <!-- Calendar & Notification Export Action -->
-        <div class="pt-1 flex items-center justify-between gap-2">
-          <button onclick="exportPlanToICS('${plan.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-sand-100 hover:bg-sand-200 active:scale-[0.99] text-emerald-900 font-semibold text-xs flex items-center justify-center gap-2 transition border border-sand-300">
-            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Add Reminders to Android Calendar (.ics)</span>
+        <div class="pt-1 flex items-center justify-between gap-2 border-t border-sand-100 text-xs">
+          <span class="text-slate-500">Reminder: <strong class="text-slate-700">${formatTime12h(plan.reminderTime)}</strong></span>
+          <button type="button" onclick="exportPlanICS('${plan.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold transition flex items-center gap-1.5">
+            <span>Export Calendar (.ics)</span>
           </button>
         </div>
       `;
 
-      // Handle Pending Info Note visibility
-      const pendingInfoNote = document.getElementById('pendingInfoNote');
-      const toggleFutureBtn = document.getElementById('toggleFuturePendingBtn');
+      let filteredSessions = plan.sessions;
       if (state.detailFilter === 'PENDING') {
-        pendingInfoNote.classList.remove('hidden');
-        toggleFutureBtn.textContent = state.showAllFuturePending ? 'Due up to today' : 'Show all uncompleted';
+        pendingNote.classList.remove('hidden');
+        if (state.showAllFuturePending) {
+          filteredSessions = plan.sessions.filter(s => !s.completed);
+          toggleFutureBtn.textContent = 'Show due only';
+        } else {
+          filteredSessions = plan.sessions.filter(s => !s.completed && s.date <= today);
+          toggleFutureBtn.textContent = 'Show all future';
+        }
       } else {
-        pendingInfoNote.classList.add('hidden');
+        pendingNote.classList.add('hidden');
+        if (state.detailFilter === 'COMPLETED') {
+          filteredSessions = plan.sessions.filter(s => s.completed);
+        }
       }
 
-      // Filter schedule items
-      const filteredSessions = plan.sessions.filter(session => {
-        if (state.detailFilter === 'ALL') return true;
-        if (state.detailFilter === 'COMPLETED') return session.completed;
-        if (state.detailFilter === 'PENDING') {
-          if (session.completed) return false;
-          return state.showAllFuturePending ? true : session.date <= today;
-        }
-        return true;
-      });
-
-      const listContainer = document.getElementById('scheduleListContainer');
-
       if (filteredSessions.length === 0) {
-        const emptyMsg = state.detailFilter === 'PENDING'
-          ? 'Zero pending sessions! You are completely caught up.'
-          : state.detailFilter === 'COMPLETED'
-            ? 'No sessions marked completed yet.'
-            : 'No sessions found.';
-
-        listContainer.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-sand-200 text-xs text-slate-500 space-y-2">
-            <p class="font-semibold text-slate-700 text-sm">${emptyMsg}</p>
-            ${state.detailFilter === 'PENDING' && stats.allUncompletedCount > 0 ? `
-              <button onclick="toggleShowAllUncompleted()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-800 font-bold">
-                View ${stats.allUncompletedCount} Upcoming Future Sessions
-              </button>
-            ` : ''}
+        scheduleContainer.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-sand-200 space-y-1.5">
+            <p class="text-sm font-bold text-slate-700">No sessions in this view</p>
+            <p class="text-xs text-slate-500">
+              ${state.detailFilter === 'PENDING' ? 'You are completely caught up on all due sessions!' : 'Switch tabs above to view other sessions.'}
+            </p>
           </div>
         `;
         return;
       }
 
-      listContainer.innerHTML = filteredSessions.map(session => {
-        const isPastDue = !session.completed && session.date < today;
-        const isDueToday = !session.completed && session.date === today;
-        const ayahText = session.startAyah === session.endAyah
-          ? `Ayah ${session.startAyah}`
-          : `Ayah ${session.startAyah} – ${session.endAyah}`;
-
-        let rowBorder = 'border-sand-200 bg-white';
-        if (session.completed) {
-          rowBorder = 'border-emerald-200 bg-emerald-50/40';
-        } else if (isPastDue) {
-          rowBorder = 'border-amber-300 bg-amber-50/50';
-        } else if (isDueToday) {
-          rowBorder = 'border-emerald-500 bg-white ring-1 ring-emerald-500/30';
-        }
+      scheduleContainer.innerHTML = filteredSessions.map(session => {
+        const isOverdue = !session.completed && session.date < today;
+        const isToday = session.date === today;
+        const targetText = isKhatam
+          ? (session.startPage === session.endPage ? `Page ${session.startPage}` : `Pages ${session.startPage} – ${session.endPage}`)
+          : (session.startAyah === session.endAyah ? `Ayah ${session.startAyah}` : `Ayahs ${session.startAyah} – ${session.endAyah}`);
 
         return `
-          <div class="rounded-2xl p-3.5 border ${rowBorder} shadow-2xs flex items-center justify-between gap-3 transition">
-            <div class="space-y-1 min-w-0">
+          <div class="bg-white rounded-2xl p-3.5 border ${session.completed ? 'border-emerald-200 bg-emerald-50/30' : (isOverdue ? 'border-amber-300' : 'border-sand-200')} shadow-2xs flex items-center justify-between gap-3">
+            <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-extrabold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-lg">
-                  Day ${session.dayNumber}
-                </span>
-                <span class="text-sm font-bold text-slate-900">${ayahText}</span>
-                ${isPastDue ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950">Pending</span>` : ''}
-                ${isDueToday ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white">Today</span>` : ''}
+                <span class="text-xs font-bold text-slate-900">Day ${session.dayNumber}</span>
+                <span class="text-xs text-slate-500">• ${formatDisplayDate(session.date)}</span>
+                ${isToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Today</span>' : ''}
+                ${isOverdue ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pending</span>' : ''}
               </div>
-              <p class="text-xs text-slate-500 font-medium">
-                Scheduled: ${formatDisplayDate(session.date)}
+              <p class="text-sm font-bold ${session.completed ? 'text-emerald-900 line-through opacity-75' : 'text-slate-800'} mt-0.5">
+                ${targetText}
               </p>
             </div>
 
-            <button
-              onclick="toggleSessionComplete('${plan.id}', ${session.dayNumber})"
-              class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95 ${
-                session.completed
-                  ? 'bg-emerald-700 text-white shadow-xs'
-                  : 'bg-sand-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 border border-sand-300'
-              }"
-            >
-              ${session.completed ? `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span>Completed</span>
-              ` : `
-                <span class="w-4 h-4 rounded-full border-2 border-slate-400 inline-block"></span>
-                <span>Mark Complete</span>
-              `}
+            <button type="button" onclick="toggleSessionComplete('${plan.id}', ${session.dayNumber})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 flex items-center gap-1.5 ${session.completed ? 'bg-emerald-700 text-white' : 'bg-sand-100 hover:bg-emerald-100 text-slate-800 border border-sand-300'}">
+              <span>${session.completed ? '✓ Completed' : 'Mark Complete'}</span>
             </button>
           </div>
         `;
       }).join('');
     }
+    window.renderPlanDetails = renderPlanDetails;
 
     function toggleSessionComplete(planId, dayNumber) {
       const plan = state.plans.find(p => p.id === planId);
@@ -1516,7 +1576,7 @@
       if (!session) return;
 
       session.completed = !session.completed;
-      savePlans();
+      savePlans(plan);
       renderPlanDetails();
 
       if (session.completed) {
@@ -1524,41 +1584,43 @@
       }
     }
 
-    // ==================== CREATE / EDIT PLAN MODAL & FORM ====================
-    function populateSurahDropdown() {
-      const select = document.getElementById('surahSelect');
-      select.innerHTML = SURAHS.map(s =>
-        `<option value="${s.number}">${s.number}. ${s.name} (${s.ayahs} ayahs)</option>`
-      ).join('');
-      select.value = "1";
+    function setKhatamPresetPages(pages) {
+      document.getElementById('khatamPagesInput').value = String(pages);
+      updatePlanPreview();
     }
 
     function openCreateModal(defaultType = 'Memorization') {
       state.editingPlanId = null;
-      const modal = document.getElementById('createPlanModal');
-      modal.classList.remove('hidden');
-
       document.getElementById('planModalTitle').textContent = 'Create Learning Plan';
-      document.getElementById('planModalSubtitle').textContent = 'Customize your Surah target & reminders';
+      document.getElementById('planModalSubtitle').textContent = 'Customize your Quran target & reminders';
       document.getElementById('planModalSubmitBtn').textContent = 'Generate Learning Plan';
       document.getElementById('editProgressOption').classList.add('hidden');
 
-      // Reset fields to clean defaults
       const radio = document.querySelector(`input[name="planType"][value="${defaultType}"]`);
       if (radio) radio.checked = true;
 
+      const today = getTodayISO();
+      document.getElementById('startDateInput').value = today;
+      document.getElementById('khatamStartDateInput').value = today;
       document.getElementById('surahSelect').value = '1';
-      document.getElementById('startDateInput').value = getTodayISO();
       document.getElementById('paceSelect').value = '3';
-      toggleCustomPace();
+      document.getElementById('customPaceContainer').classList.add('hidden');
 
       const dailyRadio = document.querySelector('input[name="frequency"][value="daily"]');
       if (dailyRadio) dailyRadio.checked = true;
       state.selectedWeekdays = [1, 3, 5];
+      syncWeekdayButtonsUI();
       handleFrequencyChange();
 
+      const khatamDaysRadio = document.querySelector('input[name="khatamMode"][value="days"]');
+      if (khatamDaysRadio) khatamDaysRadio.checked = true;
+      document.getElementById('khatamDaysInput').value = '30';
+      document.getElementById('khatamPagesInput').value = '20';
+      handleKhatamModeChange();
+
       document.getElementById('reminderTimeInput').value = '07:00';
-      updatePlanPreview();
+      handlePlanTypeChange();
+      document.getElementById('createPlanModal').classList.remove('hidden');
     }
 
     function openEditModal(planId) {
@@ -1566,44 +1628,86 @@
       if (!plan) return;
 
       state.editingPlanId = plan.id;
-      const modal = document.getElementById('createPlanModal');
-      modal.classList.remove('hidden');
-
       document.getElementById('planModalTitle').textContent = 'Edit Learning Plan';
-      document.getElementById('planModalSubtitle').textContent = `Updating "${plan.planName}"`;
-      document.getElementById('planModalSubmitBtn').textContent = 'Save Plan Changes';
+      document.getElementById('planModalSubtitle').textContent = `Updating ${plan.planName}`;
+      document.getElementById('planModalSubmitBtn').textContent = 'Save Changes';
       document.getElementById('editProgressOption').classList.remove('hidden');
       document.getElementById('preserveProgressCheckbox').checked = true;
 
-      // Populate form with existing plan data
-      const typeRadio = document.querySelector(`input[name="planType"][value="${plan.type}"]`);
-      if (typeRadio) typeRadio.checked = true;
-
-      document.getElementById('surahSelect').value = String(plan.surahNumber);
-      document.getElementById('startDateInput').value = plan.startDate;
-
-      const standardPaces = ['1', '2', '3', '5', '7', '10', '15', '20'];
-      if (standardPaces.includes(String(plan.ayahsPerSession))) {
-        document.getElementById('paceSelect').value = String(plan.ayahsPerSession);
-        toggleCustomPace();
-      } else {
-        document.getElementById('paceSelect').value = 'custom';
-        toggleCustomPace();
-        document.getElementById('customPaceInput').value = plan.ayahsPerSession;
-      }
-
-      const freqRadio = document.querySelector(`input[name="frequency"][value="${plan.frequency}"]`);
-      if (freqRadio) freqRadio.checked = true;
-      state.selectedWeekdays = plan.weekdays && plan.weekdays.length > 0 ? [...plan.weekdays] : [1, 3, 5];
-      handleFrequencyChange();
+      const radio = document.querySelector(`input[name="planType"][value="${plan.type}"]`);
+      if (radio) radio.checked = true;
 
       document.getElementById('reminderTimeInput').value = plan.reminderTime || '07:00';
-      updatePlanPreview();
+
+      if (plan.type === 'Khatam') {
+        document.getElementById('khatamStartDateInput').value = plan.startDate || getTodayISO();
+        const mode = plan.khatamMode || 'days';
+        const modeRadio = document.querySelector(`input[name="khatamMode"][value="${mode}"]`);
+        if (modeRadio) modeRadio.checked = true;
+        document.getElementById('khatamDaysInput').value = String(plan.targetDays || 30);
+        document.getElementById('khatamPagesInput').value = String(Math.round(plan.pagesPerDay || 20));
+        handleKhatamModeChange();
+      } else {
+        document.getElementById('surahSelect').value = String(plan.surahNumber || 1);
+        document.getElementById('startDateInput').value = plan.startDate || getTodayISO();
+        const standardPaces = ['1', '2', '3', '5', '7', '10', '15', '20'];
+        const paceStr = String(plan.ayahsPerSession || 3);
+        if (standardPaces.includes(paceStr)) {
+          document.getElementById('paceSelect').value = paceStr;
+          document.getElementById('customPaceContainer').classList.add('hidden');
+        } else {
+          document.getElementById('paceSelect').value = 'custom';
+          document.getElementById('customPaceInput').value = paceStr;
+          document.getElementById('customPaceContainer').classList.remove('hidden');
+        }
+
+        const freqRadio = document.querySelector(`input[name="frequency"][value="${plan.frequency || 'daily'}"]`);
+        if (freqRadio) freqRadio.checked = true;
+        state.selectedWeekdays = Array.isArray(plan.weekdays) && plan.weekdays.length > 0 ? [...plan.weekdays] : [1, 3, 5];
+        syncWeekdayButtonsUI();
+        handleFrequencyChange();
+      }
+
+      handlePlanTypeChange();
+      document.getElementById('createPlanModal').classList.remove('hidden');
     }
 
     function closeCreateModal() {
-      state.editingPlanId = null;
       document.getElementById('createPlanModal').classList.add('hidden');
+      state.editingPlanId = null;
+    }
+
+    function handlePlanTypeChange() {
+      const selectedType = document.querySelector('input[name="planType"]:checked')?.value || 'Memorization';
+      const surahGroup = document.getElementById('surahFieldsGroup');
+      const khatamGroup = document.getElementById('khatamFieldsGroup');
+      if (selectedType === 'Khatam') {
+        surahGroup.classList.add('hidden');
+        khatamGroup.classList.remove('hidden');
+      } else {
+        surahGroup.classList.remove('hidden');
+        khatamGroup.classList.add('hidden');
+      }
+      updatePlanPreview();
+    }
+
+    function handleKhatamModeChange() {
+      const mode = document.querySelector('input[name="khatamMode"]:checked')?.value || 'days';
+      const daysBox = document.getElementById('khatamDaysContainer');
+      const pagesBox = document.getElementById('khatamPagesContainer');
+      if (mode === 'pages') {
+        daysBox.classList.add('hidden');
+        pagesBox.classList.remove('hidden');
+      } else {
+        daysBox.classList.remove('hidden');
+        pagesBox.classList.add('hidden');
+      }
+      updatePlanPreview();
+    }
+
+    function setKhatamPresetDays(days) {
+      document.getElementById('khatamDaysInput').value = String(days);
+      updatePlanPreview();
     }
 
     function toggleCustomPace() {
@@ -1617,34 +1721,28 @@
     }
 
     function handleFrequencyChange() {
-      const freq = document.querySelector('input[name="frequency"]:checked').value;
+      const freq = document.querySelector('input[name="frequency"]:checked')?.value || 'daily';
       const selector = document.getElementById('weekdaysSelector');
       const prompt = document.getElementById('weekdayPrompt');
-
       if (freq === 'daily') {
         selector.classList.add('hidden');
-      } else if (freq === '3days') {
+      } else {
         selector.classList.remove('hidden');
-        prompt.textContent = 'Pick 3 days of the week:';
-        if (state.selectedWeekdays.length !== 3) {
-          state.selectedWeekdays = [1, 3, 5];
+        const targetCount = freq === '3days' ? 3 : 1;
+        prompt.textContent = targetCount === 3 ? 'Pick 3 days of the week:' : 'Pick 1 day of the week:';
+        if (state.selectedWeekdays.length > targetCount) {
+          state.selectedWeekdays = state.selectedWeekdays.slice(0, targetCount);
+        } else if (state.selectedWeekdays.length === 0) {
+          state.selectedWeekdays = targetCount === 3 ? [1, 3, 5] : [5];
         }
-        syncWeekdayButtons();
-      } else if (freq === '1day') {
-        selector.classList.remove('hidden');
-        prompt.textContent = 'Pick 1 day of the week:';
-        if (state.selectedWeekdays.length !== 1) {
-          const startInput = document.getElementById('startDateInput').value || getTodayISO();
-          state.selectedWeekdays = [parseLocalDate(startInput).getDay()];
-        }
-        syncWeekdayButtons();
+        syncWeekdayButtonsUI();
       }
       updatePlanPreview();
     }
 
     function toggleWeekday(dayIdx) {
-      const freq = document.querySelector('input[name="frequency"]:checked').value;
-      const maxDays = freq === '1day' ? 1 : 3;
+      const freq = document.querySelector('input[name="frequency"]:checked')?.value || 'daily';
+      const maxDays = freq === '3days' ? 3 : 1;
 
       if (maxDays === 1) {
         state.selectedWeekdays = [dayIdx];
@@ -1659,82 +1757,103 @@
             state.selectedWeekdays.shift();
           }
           state.selectedWeekdays.push(dayIdx);
+          state.selectedWeekdays.sort((a, b) => a - b);
         }
       }
-      state.selectedWeekdays.sort((a, b) => a - b);
-      syncWeekdayButtons();
+      syncWeekdayButtonsUI();
       updatePlanPreview();
     }
 
-    function syncWeekdayButtons() {
+    function syncWeekdayButtonsUI() {
       document.querySelectorAll('.weekday-btn').forEach(btn => {
-        const d = Number(btn.dataset.day);
-        if (state.selectedWeekdays.includes(d)) {
-          btn.classList.remove('bg-white', 'text-slate-600', 'border-sand-300');
-          btn.classList.add('bg-emerald-700', 'text-white', 'border-emerald-700');
+        const day = Number(btn.getAttribute('data-day'));
+        const isSelected = state.selectedWeekdays.includes(day);
+        if (isSelected) {
+          btn.classList.add('border-emerald-700', 'bg-emerald-700', 'text-white');
+          btn.classList.remove('border-sand-300', 'bg-white', 'text-slate-600');
         } else {
-          btn.classList.add('bg-white', 'text-slate-600', 'border-sand-300');
-          btn.classList.remove('bg-emerald-700', 'text-white', 'border-emerald-700');
+          btn.classList.remove('border-emerald-700', 'bg-emerald-700', 'text-white');
+          btn.classList.add('border-sand-300', 'bg-white', 'text-slate-600');
         }
       });
-      document.getElementById('weekdayCountBadge').textContent = `${state.selectedWeekdays.length} selected`;
-    }
-
-    function getSelectedPaceValue() {
-      const paceVal = document.getElementById('paceSelect').value;
-      if (paceVal === 'custom') {
-        return Math.max(1, Number(document.getElementById('customPaceInput').value) || 1);
-      }
-      return Number(paceVal);
+      const badge = document.getElementById('weekdayCountBadge');
+      if (badge) badge.textContent = `${state.selectedWeekdays.length} selected`;
     }
 
     function updatePlanPreview() {
-      const type = document.querySelector('input[name="planType"]:checked')?.value || 'Memorization';
-      const surahNumber = Number(document.getElementById('surahSelect').value || 1);
-      const surah = SURAHS.find(s => s.number === surahNumber) || SURAHS[0];
-      const startDate = document.getElementById('startDateInput').value || getTodayISO();
-      const frequency = document.querySelector('input[name="frequency"]:checked')?.value || 'daily';
-      const pace = Math.min(surah.ayahs, getSelectedPaceValue());
-      const totalSessions = Math.ceil(surah.ayahs / pace);
-      const dates = generateScheduleDates(startDate, totalSessions, frequency, state.selectedWeekdays);
-      const endDate = dates[dates.length - 1] || startDate;
-
       const previewBox = document.getElementById('planPreviewBox');
-      previewBox.innerHTML = `
-        <div class="font-bold text-emerald-900">Plan Summary: ${surah.name} - ${type}</div>
-        <div class="text-emerald-800">
-          • <strong>${totalSessions} ${totalSessions === 1 ? 'session' : 'sessions'}</strong> (${pace} ${pace === 1 ? 'ayah' : 'ayahs'}/day across ${surah.ayahs} total ayahs)
-        </div>
-        <div class="text-emerald-800">
-          • Runs from <strong>${formatFullDate(dates[0])}</strong> to <strong>${formatFullDate(endDate)}</strong>
-        </div>
-      `;
-    }
+      if (!previewBox) return;
 
-    function handleSavePlan(e) {
-      e.preventDefault();
-      const type = document.querySelector('input[name="planType"]:checked').value;
-      const surahNumber = Number(document.getElementById('surahSelect').value);
-      const startDate = document.getElementById('startDateInput').value || getTodayISO();
-      const frequency = document.querySelector('input[name="frequency"]:checked').value;
-      const ayahsPerSession = getSelectedPaceValue();
-      const reminderTime = document.getElementById('reminderTimeInput').value || '07:00';
+      const selectedType = document.querySelector('input[name="planType"]:checked')?.value || 'Memorization';
 
-      if (frequency !== 'daily' && state.selectedWeekdays.length === 0) {
-        showToast('Please select at least 1 day of the week.');
+      if (selectedType === 'Khatam') {
+        const startDate = document.getElementById('khatamStartDateInput').value || getTodayISO();
+        const mode = document.querySelector('input[name="khatamMode"]:checked')?.value || 'days';
+        let daysCount = 30;
+        if (mode === 'pages') {
+          const ppd = Math.max(1, Math.min(TOTAL_QURAN_PAGES, Number(document.getElementById('khatamPagesInput').value) || 20));
+          daysCount = Math.ceil(TOTAL_QURAN_PAGES / ppd);
+        } else {
+          daysCount = Math.max(1, Math.min(TOTAL_QURAN_PAGES, Number(document.getElementById('khatamDaysInput').value) || 30));
+        }
+
+        const dates = generateScheduleDates(startDate, daysCount, 'daily', [0, 1, 2, 3, 4, 5, 6]);
+        const endDate = dates[dates.length - 1] || startDate;
+        const hijriEnd = formatHijriDate(endDate);
+        const avgPages = Math.max(1, Math.round((TOTAL_QURAN_PAGES / daysCount) * 10) / 10);
+
+        previewBox.innerHTML = `
+          <p class="font-bold text-teal-900">Quran Khatam Summary (${daysCount} Days)</p>
+          <p>Pace: <strong>~${avgPages} pages/day</strong> across 604 pages (30 Juz)</p>
+          <p>English End Date: <strong>${formatFullDate(endDate)}</strong></p>
+          ${hijriEnd ? `<p>Hijri End Date: <strong>${hijriEnd}</strong></p>` : ''}
+        `;
         return;
       }
 
-      const weekdaysList = frequency === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : [...state.selectedWeekdays];
+      const surahNum = Number(document.getElementById('surahSelect').value) || 1;
+      const surah = SURAHS.find(s => s.number === surahNum) || SURAHS[0];
+      const startDate = document.getElementById('startDateInput').value || getTodayISO();
+      const paceVal = document.getElementById('paceSelect').value;
+      const pace = paceVal === 'custom'
+        ? Math.max(1, Math.min(surah.ayahs, Number(document.getElementById('customPaceInput').value) || 1))
+        : Number(paceVal);
+      const freq = document.querySelector('input[name="frequency"]:checked')?.value || 'daily';
 
-      if (state.editingPlanId) {
-        const existingIndex = state.plans.findIndex(p => p.id === state.editingPlanId);
-        if (existingIndex === -1) return;
+      const totalSessions = Math.ceil(surah.ayahs / pace);
+      const dates = generateScheduleDates(startDate, totalSessions, freq, state.selectedWeekdays);
+      const endDate = dates[dates.length - 1] || startDate;
 
-        const oldPlan = state.plans[existingIndex];
-        const keepProgress = document.getElementById('preserveProgressCheckbox').checked;
+      previewBox.innerHTML = `
+        <p class="font-bold text-emerald-900">${surah.name} - ${selectedType}</p>
+        <p>Total: <strong>${surah.ayahs} Ayahs</strong> • <strong>${totalSessions} sessions</strong> (${pace} ayahs/session)</p>
+        <p>Starts <strong>${formatFullDate(startDate)}</strong> • Completes <strong>${formatFullDate(endDate)}</strong></p>
+      `;
+    }
 
-        const updatedPlan = buildPlanObject({
+    function handleSavePlan(event) {
+      event.preventDefault();
+      const type = document.querySelector('input[name="planType"]:checked')?.value || 'Memorization';
+      const reminderTime = document.getElementById('reminderTimeInput').value || '07:00';
+
+      let generatedPlan;
+      if (type === 'Khatam') {
+        const startDate = document.getElementById('khatamStartDateInput').value || getTodayISO();
+        const khatamMode = document.querySelector('input[name="khatamMode"]:checked')?.value || 'days';
+        const targetDays = Number(document.getElementById('khatamDaysInput').value) || 30;
+        const pagesPerDay = Number(document.getElementById('khatamPagesInput').value) || 20;
+        generatedPlan = buildKhatamPlanObject({ startDate, khatamMode, targetDays, pagesPerDay, reminderTime });
+      } else {
+        const surahNumber = Number(document.getElementById('surahSelect').value) || 1;
+        const startDate = document.getElementById('startDateInput').value || getTodayISO();
+        const paceVal = document.getElementById('paceSelect').value;
+        const ayahsPerSession = paceVal === 'custom'
+          ? Math.max(1, Number(document.getElementById('customPaceInput').value) || 1)
+          : Number(paceVal);
+        const frequency = document.querySelector('input[name="frequency"]:checked')?.value || 'daily';
+        const weekdaysList = frequency === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : [...state.selectedWeekdays];
+
+        generatedPlan = buildPlanObject({
           type,
           surahNumber,
           startDate,
@@ -1743,92 +1862,64 @@
           ayahsPerSession,
           reminderTime
         });
-
-        // Retain original ID & creation timestamp
-        updatedPlan.id = oldPlan.id;
-        updatedPlan.createdAt = oldPlan.createdAt;
-
-        // Smart progress preservation
-        if (keepProgress && oldPlan.surahNumber === updatedPlan.surahNumber) {
-          // Collect all individual ayah numbers that were completed previously
-          const completedAyahs = new Set();
-          oldPlan.sessions.forEach(s => {
-            if (s.completed) {
-              for (let a = s.startAyah; a <= s.endAyah; a++) {
-                completedAyahs.add(a);
-              }
-            }
-          });
-          // Mark new session completed if all its ayahs were already completed
-          updatedPlan.sessions.forEach(s => {
-            let allDone = true;
-            for (let a = s.startAyah; a <= s.endAyah; a++) {
-              if (!completedAyahs.has(a)) {
-                allDone = false;
-                break;
-              }
-            }
-            if (allDone) s.completed = true;
-          });
-        } else if (keepProgress) {
-          // If Surah changed, preserve matching completed day numbers up to old completed count
-          const completedDays = new Set(oldPlan.sessions.filter(s => s.completed).map(s => s.dayNumber));
-          updatedPlan.sessions.forEach(s => {
-            if (completedDays.has(s.dayNumber)) s.completed = true;
-          });
-        }
-
-        state.plans[existingIndex] = updatedPlan;
-        savePlans();
-        closeCreateModal();
-        showToast(`Updated "${updatedPlan.planName}"!`);
-
-        if (state.currentView === 'details' && state.activePlanId === updatedPlan.id) {
-          document.getElementById('headerTitle').textContent = updatedPlan.planName;
-          document.getElementById('headerSubtitle').textContent = `Surah ${updatedPlan.surahName} (${updatedPlan.totalAyahs} Ayahs)`;
-          renderPlanDetails();
-        } else {
-          renderDashboard();
-        }
-        return;
       }
 
-      // Creating a brand-new plan
-      const newPlan = buildPlanObject({
-        type,
-        surahNumber,
-        startDate,
-        frequency,
-        weekdays: weekdaysList,
-        ayahsPerSession,
-        reminderTime
-      });
+      if (state.editingPlanId) {
+        const existingIndex = state.plans.findIndex(p => p.id === state.editingPlanId);
+        if (existingIndex !== -1) {
+          const oldPlan = state.plans[existingIndex];
+          const preserveProgress = document.getElementById('preserveProgressCheckbox')?.checked;
 
-      state.plans.unshift(newPlan);
-      savePlans();
+          if (preserveProgress && Array.isArray(oldPlan.sessions)) {
+            const completedDayNumbers = new Set(
+              oldPlan.sessions.filter(s => s.completed).map(s => s.dayNumber)
+            );
+            generatedPlan.sessions.forEach(s => {
+              if (completedDayNumbers.has(s.dayNumber)) {
+                s.completed = true;
+              }
+            });
+          }
+
+          generatedPlan.id = oldPlan.id;
+          generatedPlan.createdAt = oldPlan.createdAt;
+          state.plans[existingIndex] = generatedPlan;
+          savePlans(generatedPlan);
+          closeCreateModal();
+          showToast(`Updated "${generatedPlan.planName}"!`);
+
+          if (state.currentView === 'details' && state.activePlanId === generatedPlan.id) {
+            document.getElementById('headerTitle').textContent = generatedPlan.planName;
+            document.getElementById('headerSubtitle').textContent = generatedPlan.type === 'Khatam'
+              ? `Full Quran (${generatedPlan.totalPages || 604} Pages)`
+              : `Surah ${generatedPlan.surahName} (${generatedPlan.totalAyahs} Ayahs)`;
+            renderPlanDetails();
+          } else {
+            renderDashboard();
+          }
+          return;
+        }
+      }
+
+      state.plans.unshift(generatedPlan);
+      savePlans(generatedPlan);
       closeCreateModal();
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission();
-      }
-
-      showToast(`Created "${newPlan.planName}" (${newPlan.sessions.length} sessions)!`);
-      navigateTo('details', newPlan.id);
+      showToast(`Created "${generatedPlan.planName}"!`);
+      renderDashboard();
     }
 
-    // ==================== DELETE PLAN & UNDO ====================
-    function openDeleteModal(planId) {
+    function promptDeletePlan(planId) {
       const planIndex = state.plans.findIndex(p => p.id === planId);
       if (planIndex === -1) return;
       const plan = state.plans[planIndex];
 
       document.getElementById('deleteModalText').textContent =
-        `Are you sure you want to delete "${plan.planName}"? All progress records for this plan will be removed.`;
+        `This will remove "${plan.planName}" and its progress from this device.`;
       document.getElementById('confirmDeleteBtn').onclick = () => {
         state.lastDeletedPlan = plan;
         state.lastDeletedIndex = planIndex;
         state.plans.splice(planIndex, 1);
-        savePlans();
+        savePlans(null, plan.id);
         closeDeleteModal();
         showToast(`Deleted "${plan.planName}".`, true);
 
@@ -1841,174 +1932,29 @@
       document.getElementById('deleteModal').classList.remove('hidden');
     }
 
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
     function undoLastDelete() {
       if (!state.lastDeletedPlan) return;
+      const restoredPlan = state.lastDeletedPlan;
       const insertAt = state.lastDeletedIndex >= 0 && state.lastDeletedIndex <= state.plans.length
         ? state.lastDeletedIndex
         : 0;
-      state.plans.splice(insertAt, 0, state.lastDeletedPlan);
-      const restoredName = state.lastDeletedPlan.planName;
+      state.plans.splice(insertAt, 0, restoredPlan);
+      const restoredName = restoredPlan.planName;
       state.lastDeletedPlan = null;
       state.lastDeletedIndex = -1;
-      savePlans();
+      savePlans(restoredPlan);
       hideToast();
       renderDashboard();
       showToast(`Restored "${restoredName}"!`);
     }
 
-    function closeDeleteModal() {
-      document.getElementById('deleteModal').classList.add('hidden');
-    }
-
-    // ==================== NOTIFICATIONS & ANDROID .ICS CALENDAR EXPORT ====================
-    function triggerTestNotification() {
-      const timeVal = document.getElementById('reminderTimeInput')?.value || '07:00';
-      const surahNum = Number(document.getElementById('surahSelect')?.value || 1);
-      const surah = SURAHS.find(s => s.number === surahNum) || SURAHS[0];
-      const type = document.querySelector('input[name="planType"]:checked')?.value || 'Memorization';
-
-      const title = `Quran Reminder: ${surah.name} - ${type}`;
-      const body = `Time for your daily session (scheduled for ${formatTime12h(timeVal)}). Open NoorTrack to mark Day 1 complete!`;
-
-      if (!('Notification' in window)) {
-        showToast('In-app reminder active! Use Calendar (.ics) export for system alerts.');
-        return;
-      }
-
-      if (Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body });
-          showToast('Test notification sent!');
-        } catch (err) {
-          showToast(title);
-        }
-      } else if (Notification.permission !== 'denied') {
-        Notification.requestPermission().then(permission => {
-          updateNotifPermissionLabel();
-          if (permission === 'granted') {
-            new Notification(title, { body });
-            showToast('Notifications enabled & test sent!');
-          } else {
-            showToast('Browser notifications blocked. Use Calendar (.ics) export.');
-          }
-        });
-      } else {
-        showToast('Notifications blocked in browser settings. Use Calendar (.ics) export.');
-      }
-    }
-
-    function requestNotifPermissionAndTest() {
-      triggerTestNotification();
-    }
-
-    function updateNotifPermissionLabel() {
-      const label = document.getElementById('notifStatusText');
-      if (!label) return;
-      if (!('Notification' in window)) {
-        label.textContent = 'Not supported in this browser (use .ics Calendar)';
-      } else if (Notification.permission === 'granted') {
-        label.textContent = 'Enabled (Active)';
-      } else if (Notification.permission === 'denied') {
-        label.textContent = 'Blocked in browser settings';
-      } else {
-        label.textContent = 'Not yet enabled';
-      }
-    }
-
-    /**
-     * Generates a downloadable .ics file containing all scheduled sessions with a 0-minute VALARM
-     * so Android Calendar / Google Calendar delivers reliable native notifications at the chosen time.
-     */
-    function exportPlanToICS(planId) {
-      const plan = state.plans.find(p => p.id === planId);
-      if (!plan) return;
-
-      const [hourStr, minStr] = (plan.reminderTime || '07:00').split(':');
-      const hh = hourStr.padStart(2, '0');
-      const mm = minStr.padStart(2, '0');
-
-      const lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//NoorTrack//Quran Learning Targets//EN',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH'
-      ];
-
-      plan.sessions.forEach(session => {
-        const dateClean = session.date.replace(/-/g, '');
-        const dtStart = `${dateClean}T${hh}${mm}00`;
-        // 20-minute session block
-        const endDateObj = new Date(2000, 0, 1, Number(hh), Number(mm) + 20);
-        const endHH = String(endDateObj.getHours()).padStart(2, '0');
-        const endMM = String(endDateObj.getMinutes()).padStart(2, '0');
-        const dtEnd = `${dateClean}T${endHH}${endMM}00`;
-
-        const ayahLabel = session.startAyah === session.endAyah
-          ? `Ayah ${session.startAyah}`
-          : `Ayah ${session.startAyah}-${session.endAyah}`;
-
-        lines.push(
-          'BEGIN:VEVENT',
-          `UID:${plan.id}-day-${session.dayNumber}@noortrack`,
-          `DTSTAMP:${dateClean}T000000Z`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          `SUMMARY:${plan.planName} (Day ${session.dayNumber}: ${ayahLabel})`,
-          `DESCRIPTION:Quran ${plan.type} Target - Surah ${plan.surahName}, Day ${session.dayNumber} (${ayahLabel}). Open NoorTrack to mark as completed.`,
-          'BEGIN:VALARM',
-          'TRIGGER:-PT0M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:Quran Reminder: ${plan.planName} - ${ayahLabel}`,
-          'END:VALARM',
-          'END:VEVENT'
-        );
-      });
-
-      lines.push('END:VCALENDAR');
-
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${plan.surahName.replace(/[^a-z0-9]/gi, '_')}_${plan.type}_Plan.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      showToast('Calendar file (.ics) downloaded! Open it to add Android reminders.');
-    }
-
-    /**
-     * Background reminder checker while the app is open
-     */
-    function startInAppReminderLoop() {
-      setInterval(() => {
-        const now = new Date();
-        const today = getTodayISO();
-        const currentHM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-        state.plans.forEach(plan => {
-          if (plan.reminderTime === currentHM) {
-            const dueSession = plan.sessions.find(s => !s.completed && s.date === today);
-            const notifiedKey = `notified_${plan.id}_${today}_${currentHM}`;
-            if (dueSession && !sessionStorage.getItem(notifiedKey)) {
-              sessionStorage.setItem(notifiedKey, '1');
-              const msg = `Reminder: ${plan.planName} — Day ${dueSession.dayNumber} (Ayah ${dueSession.startAyah}-${dueSession.endAyah})`;
-              showToast(msg);
-              if ('Notification' in window && Notification.permission === 'granted') {
-                new Notification(plan.planName, { body: `Day ${dueSession.dayNumber}: Ayah ${dueSession.startAyah}-${dueSession.endAyah}` });
-              }
-            }
-          }
-        });
-      }, 20000);
-    }
-
-    // ==================== HELP MODAL & INSTALL BANNER ====================
+    // ==================== NOTIFICATIONS, CALENDAR (.ICS) & PWA SETUP ====================
     function openHelpModal() {
-      updateNotifPermissionLabel();
+      updateNotifStatusUI();
       document.getElementById('helpModal').classList.remove('hidden');
     }
 
@@ -2017,13 +1963,102 @@
     }
 
     function dismissInstallBanner() {
-      document.getElementById('installBanner').classList.add('hidden');
+      const banner = document.getElementById('installBanner');
+      if (banner) banner.classList.add('hidden');
       try {
         localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
       } catch (e) {}
     }
 
-    // ==================== PWA MANIFEST & SERVICE WORKER ====================
+    function updateNotifStatusUI() {
+      const statusEl = document.getElementById('notifStatusText');
+      if (!statusEl) return;
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Browser notifications unavailable in this frame.';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Enabled & ready';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Blocked in browser site settings';
+      } else {
+        statusEl.textContent = 'Not enabled yet (Tap Enable & Test)';
+      }
+    }
+
+    async function requestNotifPermissionAndTest() {
+      if (!('Notification' in window)) {
+        showToast('Use Export Calendar (.ics) for native Android alarms!');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotifStatusUI();
+        if (perm === 'granted') {
+          new Notification('NoorTrack Reminder', {
+            body: 'Assalamu Alaikum! Your Quran target reminders are active.'
+          });
+          showToast('Test notification sent!');
+        } else {
+          showToast('Permission not granted. Use .ics Calendar export for alarms.');
+        }
+      } catch (e) {
+        showToast('Could not trigger notification in sandboxed preview.');
+      }
+    }
+
+    function triggerTestNotification() {
+      requestNotifPermissionAndTest();
+    }
+
+    function exportPlanICS(planId) {
+      const plan = state.plans.find(p => p.id === planId);
+      if (!plan) return;
+
+      const [hh, mm] = (plan.reminderTime || '07:00').split(':');
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//NoorTrack//Quran Learning Targets//EN'
+      ];
+
+      plan.sessions.forEach(s => {
+        const dateCompact = s.date.replace(/-/g, '');
+        const startStamp = `${dateCompact}T${hh.padStart(2, '0')}${mm.padStart(2, '0')}00`;
+        const targetSummary = plan.type === 'Khatam'
+          ? `Pages ${s.startPage}-${s.endPage}`
+          : `Ayahs ${s.startAyah}-${s.endAyah}`;
+
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${plan.id}-day-${s.dayNumber}@noortrack`,
+          `DTSTAMP:${dateCompact}T000000Z`,
+          `DTSTART:${startStamp}`,
+          'DURATION:PT20M',
+          `SUMMARY:${plan.planName} - Day ${s.dayNumber} (${targetSummary})`,
+          `DESCRIPTION:Personal Quran target: ${plan.planName}, Day ${s.dayNumber}: ${targetSummary}.`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT5M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Quran Learning Reminder',
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${plan.planName.replace(/[^a-z0-9]+/gi, '_')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar file (.ics) downloaded!');
+    }
+
     function setupPWA() {
       try {
         const manifest = {
@@ -2032,73 +2067,43 @@
           start_url: '.',
           display: 'standalone',
           background_color: '#fdfbf7',
-          theme_color: '#065f46',
-          icons: [
-            {
-              src: 'https://placehold.co/192x192/065f46/fdfbf7?text=Noor',
-              sizes: '192x192',
-              type: 'image/png'
-            },
-            {
-              src: 'https://placehold.co/512x512/065f46/fdfbf7?text=NoorTrack',
-              sizes: '512x512',
-              type: 'image/png'
-            }
-          ]
+          theme_color: '#065f46'
         };
-
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestURL = URL.createObjectURL(manifestBlob);
-        let manifestLink = document.querySelector('link[rel="manifest"]');
-        if (!manifestLink) {
-          manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          document.head.appendChild(manifestLink);
-        }
-        manifestLink.href = manifestURL;
-
-        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-          const swCode = `
-            self.addEventListener('install', () => self.skipWaiting());
-            self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swURL = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swURL).catch(() => {});
-        }
-      } catch (e) {
-        console.warn('PWA setup skipped:', e);
-      }
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
     }
 
-    // ==================== INITIALIZATION ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      setupPWA();
+    function populateSurahDropdown() {
+      const select = document.getElementById('surahSelect');
+      if (!select) return;
+      select.innerHTML = SURAHS.map(s =>
+        `<option value="${s.number}">${s.number}. ${s.name} (${s.ayahs} Ayahs)</option>`
+      ).join('');
+    }
+
+    function initApp() {
       populateSurahDropdown();
       loadPlans();
 
-      // Set today's date label in header area
-      const todayEl = document.getElementById('todayDateLabel');
-      if (todayEl) {
-        todayEl.textContent = new Date().toLocaleDateString('en-US', {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric'
-        });
-      }
+      const todayLabel = document.getElementById('todayDateLabel');
+      if (todayLabel) todayLabel.textContent = formatDisplayDate(getTodayISO());
 
-      // Check if install banner was previously dismissed
       try {
         if (localStorage.getItem(INSTALL_DISMISSED_KEY) === '1') {
-          document.getElementById('installBanner').classList.add('hidden');
+          const banner = document.getElementById('installBanner');
+          if (banner) banner.classList.add('hidden');
         }
       } catch (e) {}
 
+      setupPWA();
       renderDashboard();
-      window.renderDashboard = renderDashboard;
-      window.renderPlanDetails = renderPlanDetails;
-      startInAppReminderLoop();
-    });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
