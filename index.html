@@ -1070,25 +1070,43 @@
       return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    const HIJRI_MONTH_NAMES = [
+      'Muharram',
+      'Safar',
+      "Rabi' al-Awwal",
+      "Rabi' al-Thani",
+      'Jumada al-Awwal',
+      'Jumada al-Thani',
+      'Rajab',
+      "Sha'ban",
+      'Ramadan',
+      'Shawwal',
+      "Dhu al-Qi'dah",
+      'Dhu al-Hijjah'
+    ];
+
     function formatHijriDate(isoStr) {
       const date = parseLocalDate(isoStr);
-      try {
-        return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        }).format(date);
-      } catch (e) {
+      const calendars = ['islamic-umalqura', 'islamic-civil', 'islamic'];
+      for (const cal of calendars) {
         try {
-          return new Intl.DateTimeFormat('en-u-ca-islamic', {
+          const parts = new Intl.DateTimeFormat(`en-u-ca-${cal}`, {
             day: 'numeric',
-            month: 'long',
+            month: 'numeric',
             year: 'numeric'
-          }).format(date);
-        } catch (err) {
-          return '';
-        }
+          }).formatToParts(date);
+
+          const dayPart = parts.find(p => p.type === 'day')?.value;
+          const monthPart = parts.find(p => p.type === 'month')?.value;
+          const yearPart = parts.find(p => p.type === 'year')?.value;
+
+          const monthNum = parseInt(monthPart, 10);
+          if (dayPart && yearPart && monthNum >= 1 && monthNum <= 12) {
+            return `${dayPart} ${HIJRI_MONTH_NAMES[monthNum - 1]} ${yearPart} AH`;
+          }
+        } catch (e) {}
       }
+      return '';
     }
 
     function formatTime12h(time24) {
